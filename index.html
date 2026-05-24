@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE RESONANCE PARADIGM - Ultimate Master Edition</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; background-color: #030308; font-family: 'Courier New', monospace; color: #00ffcc; scroll-behavior: smooth; overflow-y: scroll; }
+        
+        /* SEITE 1: DIE ECHTZEIT-SHADOW-SIMULATION */
+        .page-simulation { width: 100%; height: 100vh; position: relative; border-bottom: 2px solid #ff0055; background: radial-gradient(circle at center, #060919 0%, #020205 100%); }
+        canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        
+        /* Kino-HUD Overlay */
+        .hud-header { position: absolute; top: 15px; left: 15px; right: 15px; background: rgba(3, 3, 10, 0.9); border: 1px solid #00ffcc; padding: 15px; border-radius: 4px; z-index: 10; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 0 15px rgba(0,255,204,0.2); }
+        .hud-title h1 { font-size: 16px; letter-spacing: 1px; color: #fff; text-shadow: 0 0 8px #00ffcc; }
+        .hud-metrics { text-align: right; font-size: 12px; }
+        
+        .scroll-hint { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); z-index: 10; font-size: 11px; text-transform: uppercase; color: #ff0055; animation: bounce 2s infinite; text-align: center; }
+
+        /* SEITE 2: DIE VOLLSTÄNDIGE ENZYKLOPÄDISCHE DOKUMENTATION */
+        .page-documentation { width: 100%; min-height: 100vh; padding: 40px 20px; background-color: #010103; position: relative; }
+        .doc-container { max-width: 800px; margin: 0 auto; background: rgba(5, 5, 15, 0.6); border: 1px solid #ff0055; padding: 30px; border-radius: 6px; box-shadow: 0 0 30px rgba(255,0,85,0.1); }
+        
+        h2 { font-size: 22px; color: #ff0055; text-transform: uppercase; margin-bottom: 25px; border-bottom: 2px solid #ff0055; padding-bottom: 5px; text-align: center; letter-spacing: 2px; }
+        h3 { font-size: 16px; color: #fff; margin-top: 30px; margin-bottom: 12px; border-left: 3px solid #00ffcc; padding-left: 10px; }
+        p { font-size: 13px; line-height: 1.6; margin-bottom: 15px; color: #a0c0b8; text-align: justify; }
+        
+        .math-box { background: rgba(0,0,0,0.8); border: 1px solid #00ffcc; padding: 15px; border-radius: 4px; margin: 15px 0; font-size: 12px; color: #ffffff; overflow-x: auto; line-height: 1.4; box-shadow: inset 0 0 10px rgba(0,255,204,0.1); }
+        .code-box { background: #000000; border: 1px solid #ff0055; padding: 15px; border-radius: 4px; font-size: 11px; color: #00ffcc; overflow-x: auto; white-space: pre; font-family: 'Consolas', monospace; margin: 15px 0; }
+        
+        .list-item { margin-left: 20px; margin-bottom: 8px; font-size: 13px; color: #a0c0b8; }
+        .list-item b { color: #00ffcc; }
+
+        @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -10px); } }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================================
+         SEITE 1: ECHTZEIT-KINOSIMULATION
+         ============================================================================ -->
+    <section class="page-simulation">
+        <div class="hud-header">
+            <div class="hud-title">
+                <h1>THE RESONANCE PARADIGM</h1>
+                <small style="color: #ff0055; font-weight: bold;">LIVE METASIMULATION MATRIX</small>
+            </div>
+            <div class="hud-metrics">
+                PHASE: <span id="hud-phase" style="color: #ff0055; font-weight: bold;">INITIALISIERUNG</span><br>
+                ENERGY: <span id="hud-power" style="color: #fff;">0 MW</span>
+            </div>
+        </div>
+
+        <canvas id="simulationCanvas"></canvas>
+
+        <div class="scroll-hint">
+            ▼ SCROLLEN FÜR BAUPLEX-DOKUMENTATION ▼
+        </div>
+    </section>
+
+    <!-- ============================================================================
+         SEITE 2: SYSTEM-DOKUMENTATION (DAS GESAMTE WISSEN)
+         ============================================================================ -->
+    <section class="page-documentation">
+        <div class="doc-container">
+            <h2>LASTENHEFT & INGENIEURS-MANUAL</h2>
+            <p>Dieses Dokument dient als unverschlüsselte Berechnungsmatrix und technologischer Bauplan zur physischen Rekonstruktion der Systeme des Quanten-Geometrischen Ingenieurswesens.</p>
+
+            <h3>1. DAS VERKAUFS-STORYBOARD & CHRONOLOGIE (12-JAHRES-MATERIE)</h3>
+            <p>Die Zivilisation wird durch eine disruptive Zeitachse neu kalibriert. Das Projekt gliedert sich in drei fundamentale Bauphasen über eine Gesamtlaufzeit von zwölf Jahren, finanziert durch ein weltweites Konsortium mit einem akkumulierten Budget von 24,5 Milliarden US-Dollar.</p>
+            <div class="list-item"><b>Jahre 1–3 (Die biologische Strukturierung):</b> Aufbau unterirdischer Reaktoren zur Zucht fehlerfreier Eisen-Kristallgitter mittels synthetischer Geneditierung bei konstanter Raumtemperatur.</div>
+            <div class="list-item"><b>Jahre 4–7 (Die Myonische Verdichtung):</b> Transport des Materials in hochenergetische Beschleunigerzellen des Paul Scherrer Instituts. Schockkompression der atomaren Abstände.</div>
+            <div class="list-item"><b>Jahre 8–11 (Die Resonanz-Architektur):</b> Konstruktion der sphärischen Mu-Metall-Hülle und absolute Ausrichtung der 24 Röntgenlaser im ikosaedrischen Gitternetz.</div>
+            <div class="list-item"><b>Jahr 12 (Der Quanten-Kollaps):</b> Kopplung an das 350-Megawatt-Netz und Tearing des Raumzeitkontinuums.</div>
+
+            <h3>2. BIOLOGISCHE FORMELN FÜR ENZIMATISCHES ALPHA-EISEN</h3>
+            <p>Klassischer Industriestahl kollabiert unter mechanischen Lasten weit vor seinem thermodynamischen Limit, da die Schmelze bei über 1500 °C unkontrollierte Kristallbaufehler erzeugt. Dieses System verwendet die kalte Biomineralisation.</p>
+            <p><b>Kritische Wachstumsgeschwindigkeit (Arrhenius-Kinetik):</b></p>
+            <div class="math-box">R_crit = A · e^(-ΔG‡ / (k_B · T))  |  Ziel-Toleranz: T = 298,15 K ± 0,05 K</div>
+            <p><b>Genetischer Vektor (Künstliches Plasmid-Genom):</b></p>
+            <div class="math-box">[Promotor: mms6] ──► [Signalpeptid: TorA] ──► [Zielsequenz: HF-Ferritin-3] ──► [Terminator: rrnB]</div>
+            <p><b>Zusammensetzung des anaeroben Nährmediums (pro Liter gereinigtem H₂O):</b><br>
+            - 4,17 g Eisen(II)-sulfat-Heptahydrat (\(\text{FeSO}_4 \cdot 7\text{H}_2\text{O}\))<br>
+            - 2,50 g Natriumsuccinat (Organische Kohlenstoffquelle)<br>
+            - 1,20 g Kaliumdihydrogenphosphat (\(\text{KH}_2\text{PO}_4\))<br>
+            - 0,50 g Mikrobiologischer Hefeextrakt<br>
+            - Kritischer Grenzwert gelöster Sauerstoff: \([\text{O}_2] < 5 \text{ ppb}\) zur Eliminierung von Oxidationsprozessen.</p>
+
+            <h3>3. DIE QUANTEN-KATALYSE & GITTER-VERSCHRANKUNG</h3>
+            <p>Um die atomare Bindungsenergie zu vervielfachen, werden die Hüllenelektronen temporär durch hochenergetische Myonen (\(\mu^-\)) ersetzt. Da die Masse des Myons das 207-fache des Elektrons beträgt, verringert sich der Bohrsche Radius des Eisenatoms im gleichen Verhältnis:</p>
+            <div class="math-box">r_μ = (m_e / m_μ) · r_e = (1 / 207) · 53 pm ≈ 0,25 pm</div>
+            <p>Während des transienten Kollapses des Gitters auf eine temporäre Dichte von \(\rho = 750 \text{ g/cm}^3\) wird die Injektionszelle mit hochreinem Wasserstoffgas bei einem mechanischen Druck von **12.000 bar** geflutet. Die Protonen besetzen die oktaedrischen Zwischenräume und arretieren
+ die Scherebenen dauerhaft. End-Zugfestigkeit des Werkstoffs: **12,8 Gigapascal**. Im Gegensatz zu klassischen Werkstoffen zeigt diese Matrix ein makroskopisches Selbstheilungsverhalten unter Extrembelastung, da interstitielle Protonen quantenmechanisch per Tunneleffekt direkt an entstehende Rissspitzen wandern.
+
+            <h3>4. OPTISCHE SPEZIFIKATION DES PKQR-RESONATORS</h3>
+            <p>Der Resonator manipuliert das Vakuum durch geometrische Wellen-Interferenz. Die Maschine besteht aus einer 12,0 Meter großen, doppelwandigen Kammer aus Mu-Metall zur vollkommenen Abschirmung externer Magnetfelder.</p>
+            <div class="list-item"><b>Strahlungsquellen:</b> 24 Freie-Elektronen-Röntgenlaser (XFEL) im harten Energiespektrum bei 24,8 keV (Wellenlänge \(\lambda = 0,05 \text{ nm}\)).</div>
+            <div class="list-item"><b>Spiegel-Architektur:</b> Monokristalline Silicium-Substrate, beschichtet mit einer Borcarbid-Schicht (\(\text{B}_4\text{C}\)). Arbeitsprinzip: Streifende Inzidenz (Grazing Incidence) zur Vermeidung thermischer Absorption.</div>
+            <p><b>Mathematischer Grenzwinkel der Inzidenz:</b></p>
+            <div class="math-box">θ_crit ≈ √(2δ) = √( (r_e · λ^2 · N_A · ρ · Z) / (π · A) ) = 1,85 mrad (0,106°)</div>
+
+            <h3>5. KI-ALGORITHMUS ZUR PHASESTABILISIERUNG (ATTOSEKUNDEN-TAKT)</h3>
+            <p>Der Steuerungscode muss auf einem dedizierten FPGA-Quanten-Hybrid-Prozessor implementiert werden, um Phasenverschiebungen im Attosekundenbereich über stochastische Gradientenabsenkung mit Momentum auszugleichen und destruktive Kohärenz-Abweichungen präzise abzufangen:</p>
+            <div class="code-box">
+// REAL-TIME HARDWARE CONTROL MATRIX
+void Execute_Attosecond_Feedback_Loop() {
+    const double BETA = 0.995;   // Momentum coefficient against mirror drift
+    const double GAMMA = 0.00012; // Learning rate for piezo actuators
+    
+    while(SYSTEM_ACTIVE) {
+        double current_error = Read_Xray_Ptychography_Sensor();
+        
+        // Critical Safeguard Interlock
+        if(current_error > 1.0e-21) {
+            Trigger_Emergency_System_Shutoff();
+            break;
+        }
+        
+        for(int n = 0; n < 24; n++) {
+            double gradient = Calculate_Partial_Gradient(current_error, n);
+            double correction = (BETA * last_correction[n]) - (GAMMA * gradient);
+            
+            laser_phase[n] += correction;
+            last_correction[n] = correction;
+            
+            // Phase to Voltage Conversion (Bariumtitanat-Piezos)
+            piezo_voltage[n] = (laser_phase[n] / (2 * M_PI)) * (1.0 / 300e-12) * 0.05e-9;
+            Output_Signal_To_Hardware_Bus(n, piezo_voltage[n]);
+        }
+        Wait_For_Strontium_Clock_Pulse(); // 1 Attosecond Pulse Delay
+    }
+}</div>
+
+            <h3>6. DAS SCHWINGER-LIMIT & DER ENERGETISCHE RAUMRISS</h3>
+            <p>Wenn die 24 Wellenfronten zeitgleich im Fokuspunkt (Radius \(r_{\text{f}} = 1,0 \times 10^{-12} \text{ m}\)) kollidieren, heben sich die elektrischen Feldvektoren makroskopisch auf. Die Feldenergiedichte skaliert jedoch quadratisch und bricht das fundamentale Schwinger-Limit des leeren Raumes:</p>
+            <div class="math-box">I_S = 1/2 · c · ε_0 · E_S^2 ≈ 4,3 · 10^{29} W/cm²  |  E_S = 1,32 · 10^{18} V/m</div>
+            <p>Die konzentrierte Energiedichte erzwingt den Zusammenbruch der lokalen Vakuumpolarisation. Es entsteht eine getriebene künstliche Singularität mit einer energetischen Äquivalentmasse von \(M_{\text{R}} \approx 1,5 \times 10^{-23} \text{ kg}\). Das System stabilisiert diesen Raumriss über eine kontinuierliche Phasen-Kopplung für ein Zeitfenster von **4,2 Millisekunden**, bevor die Feldenergie termbasiert in die nächste Signalperiode einschwingt.</p>
+            
+            <p style="text-align: center; color: #ff0055; font-weight: bold; margin-top: 30px;">[ENDE DER PARAMETER-MATRIX - SYSTEM BETRIEBSBEREIT]</p>
+        </div>
+    </section>
+
+    <!-- ============================================================================
+         GRAFISCHE GRAPHICS ENGINE & LOGIK
+         ============================================================================ -->
+    <script>
+        const canvas = document.getElementById('simulationCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let angle = 0;
+        let powerCounter = 0;
+        let phaseIndex = 0;
+        let coreRadius = 4;
+        let isRift = false;
+
+        const phasenLoop = [
+            { name: "BIO-SYNTHESE", maxPower: 12, color: "#00ffcc" },
+            { name: "MYONEN-COLLAPSE", maxPower: 110, color: "#ff0055" },
+            { name: "XFEL-ALIGNMENT", maxPower: 280, color: "#00ffff" },
+            { name: "VACUUM BREAK", maxPower: 350, color: "#ffffff" }
+        ];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function drawSimulation() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = Math.min(canvas.width, canvas.height) * 0.3;
+
+            const aktuellePhase = phasenLoop[phaseIndex];
+
+            // 1. Energie- & Phasen-Logik hochfahren
+            if (powerCounter < aktuellePhase.maxPower) {
+                powerCounter += Math.ceil(aktuellePhase.maxPower / 60);
+                if (powerCounter > aktuellePhase.maxPower) powerCounter = aktuellePhase.maxPower;
+            }
+            document.getElementById('hud-power').innerText = powerCounter + " MW";
+            document.getElementById('hud-phase').innerText = aktuellePhase.name;
+
+            // 2. Zeichne das rotierende Ikosaeder-Modell (Drahtgitter)
+            ctx.strokeStyle = aktuellePhase.color;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            const nodes = 12;
+            for (let i = 0; i < nodes; i++) {
+                let currentAngle = (i * Math.PI / (nodes / 2)) + angle;
+                let x = cx + Math.cos(currentAngle) * radius;
+                let y = cy + Math.sin(currentAngle) * radius;
+                
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                
+                // Kreuzachsen in die Mitte ziehen (Laser-Bahnen)
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.stroke();
+
+            // 3. Laser-Aktivierung im XFEL-Modus
+            if (phaseIndex >= 2) {
+                ctx.strokeStyle = "#00ffff";
+                ctx.lineWidth = 2;
+                for (let i = 0; i < nodes; i++) {
+                    let currentAngle = (i * Math.PI / (nodes / 2)) + angle;
+                    ctx.beginPath();
+                    ctx.moveTo(cx + Math.cos(currentAngle) * radius, cy + Math.sin(currentAngle) * radius);
+                    ctx.lineTo(cx, cy);
+                    ctx.stroke();
+                }
+            }
+
+            // 4. Raumriss-Zentrums-Explosion im Jahr 12
+            if (phaseIndex === 3) {
+                isRift = true;
+                coreRadius += 0.4;
+                ctx.fillStyle = "#ffffff";
+                ctx.shadowBlur = 40;
+                ctx.shadowColor = "#00ffff";
+                ctx.beginPath();
+                ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            } else {
+                // Normaler stabiler Kern
+                isRift = false;
+                coreRadius = 4;
+                ctx.fillStyle = "#00ffcc";
+                ctx.beginPath();
+                ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            angle += 0.008;
+            requestAnimationFrame(drawSimulation);
+        }
+
+        // Kontinuierliche Story-Schleife (Automatische Phasen-Wechsel)
+        setInterval(() => {
+            phaseIndex = (phaseIndex + 1) % phasenLoop.length;
+            if (phaseIndex === 0) powerCounter = 0; // Reset für unendliche Schleife
+        }, 5000); // Schaltet alle 5 Sekunden die Phase weiter
+
+        // Start der Simulation
+        drawSimulation();
+    </script>
+</body>
+</html>
